@@ -196,17 +196,7 @@ ESP32 | DHT11 | MQ135 | LDR | Arduino IDE | Blynk
 
 ---
 
-# 📊 GitHub Statistics
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=YOUR-GITHUB-USERNAME&show_icons=true&theme=tokyonight" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR-GITHUB-USERNAME&layout=compact&theme=tokyonight" />
-</p>
-
----
 
 # 📫 Connect With Me
 
