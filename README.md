@@ -209,10 +209,10 @@ ESP32 | DHT11 | MQ135 | LDR | Arduino IDE | Blynk
   </a>
 </p>
 
-- **Email:** abiraminadhia2006@gmail.com
+- **Email:** abiraminathiya2006@gmail.com
 - **Location:** Villupuram, Tamil Nadu, India
-- **LinkedIn:** https://linkedin.com/in/m-abirami-5798b7289
-- **GitHub:** Add your GitHub profile URL here.
+- **LinkedIn:** (https://www.linkedin.com/in/m-abirami-5798b7289/)
+- **GitHub:** github.com/Abirami2605
 
 ---
 
