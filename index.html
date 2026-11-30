@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ABIRAMI M. — Embedded Systems & IoT Engineer | Electronics and Communication Engineering Student Portfolio" />
+  <title>ABIRAMI M. | Embedded Systems &amp; IoT Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Smooth Page Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__ring">
+      <span></span>
+      <span></span>
+      <span class="preloader__core"></span>
+    </div>
+    <p class="preloader__label">INITIALIZING EMBEDDED PORTFOLIO...</p>
+  </div>
+
+  <!-- Top Neon Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- Futuristic Animated Background Layers -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-gradient-mesh"></div>
+    <div class="bg-orb bg-orb--blue" data-parallax="0.14"></div>
+    <div class="bg-orb bg-orb--purple" data-parallax="-0.12"></div>
+    <div class="bg-orb bg-orb--cyan" data-parallax="0.09"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-grid-perspective"></div>
+
+    <!-- Animated PCB Circuit-Line SVG Pattern -->
+    <svg class="bg-circuit" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="traceGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="traceGradB" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0" />
+          <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Static subtle PCB traces -->
+      <g stroke="rgba(56, 189, 248, 0.14)" stroke-width="1.25">
+        <path d="M-20 140 H260 L320 200 H610 L660 150 H980" />
+        <path d="M1460 220 H1160 L1090 290 H820 L770 240 H540" />
+        <path d="M80 920 V680 L160 600 V430 L240 350 H420" />
+        <path d="M1320 920 V650 L1240 570 V410 L1140 310" />
+        <path d="M360 0 V110 L430 180 H690" />
+        <path d="M1040 0 V130 L960 210 H760" />
+        <path d="M0 780 H310 L390 700 H720 L790 770 H1180 L1260 690 H1440" />
+      </g>
+
+      <!-- Animated traveling data pulses along traces -->
+      <path class="circuit-pulse circuit-pulse--1" d="M-20 140 H260 L320 200 H610 L660 150 H980" stroke="url(#traceGradA)" stroke-width="2" stroke-linecap="round" />
+      <path class="circuit-pulse circuit-pulse--2" d="M1460 220 H1160 L1090 290 H820 L770 240 H540" stroke="url(#traceGradA)" stroke-width="2" stroke-linecap="round" />
+      <path class="circuit-pulse circuit-pulse--3" d="M80 920 V680 L160 600 V430 L240 350 H420" stroke="url(#traceGradB)" stroke-width="2" stroke-linecap="round" />
+      <path class="circuit-pulse circuit-pulse--4" d="M0 780 H310 L390 700 H720 L790 770 H1180 L1260 690 H1440" stroke="url(#traceGradA)" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Circuit junction nodes -->
+      <g fill="#22d3ee" opacity="0.45">
+        <circle cx="260" cy="140" r="3" />
+        <circle cx="610" cy="200" r="3" />
+        <circle cx="980" cy="150" r="3.5" />
+        <circle cx="1090" cy="290" r="3" />
+        <circle cx="240" cy="350" r="3" />
+        <circle cx="720" cy="700" r="3.5" />
+        <circle cx="1180" cy="770" r="3" />
+      </g>
+    </svg>
+
+    <!-- Floating Geometric Shapes -->
+    <div class="floating-shapes">
+      <div class="geo-shape geo-shape--hex" data-parallax="0.18"></div>
+      <div class="geo-shape geo-shape--diamond" data-parallax="-0.15"></div>
+      <div class="geo-shape geo-shape--ring" data-parallax="0.11"></div>
+      <div class="geo-shape geo-shape--chip" data-parallax="-0.2"></div>
+      <div class="geo-shape geo-shape--plus" data-parallax="0.16"></div>
+    </div>
+
+    <!-- Interactive Particle Network Canvas -->
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- Sticky Animated Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand__badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="7" y="7" width="10" height="10" rx="2" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+          </svg>
+        </span>
+        <span class="nav-brand__text">ABIRAMI M.</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link" data-section="about">About Me</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Technical Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#internships" class="nav-link" data-section="internships">Internships</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero section" aria-labelledby="hero-name">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge hero-animate" style="--delay: 0.05s;">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Welcome to my engineering portfolio!</span>
+          </div>
+
+          <h1 id="hero-name" class="hero__title hero-animate" style="--delay: 0.14s;">
+            <span class="gradient-text">ABIRAMI M.</span>
+          </h1>
+
+          <div class="hero__roles hero-animate" style="--delay: 0.22s;">
+            <p class="hero__role-primary">Embedded Systems &amp; IoT Engineer</p>
+            <p class="hero__role-secondary">Electronics and Communication Engineering Student</p>
+          </div>
+
+          <div class="hero__location hero-animate" style="--delay: 0.28s;">
+            <span aria-hidden="true">📍</span>
+            <span>Villupuram, Tamil Nadu, India</span>
+          </div>
+
+          <div class="hero__bio glass-card gradient-border hero-animate" style="--delay: 0.36s;">
+            <p>
+              I am a final-year Electronics and Communication Engineering student at M.A.M. College of Engineering and Technology, Trichy, with a CGPA of 8.88.
+            </p>
+            <p>
+              I am a fresher interested in Embedded Systems and Internet of Things (IoT), with a passion for microcontroller programming, sensor interfacing and developing practical technology solutions.
+            </p>
+            <p>
+              My technical interests include C programming, Embedded C, microcontrollers, processors and IoT-based applications.
+            </p>
+          </div>
+
+          <div class="hero__actions hero-animate" style="--delay: 0.45s;">
+            <a href="#about" class="btn btn--primary magnetic-btn">
+              <span>Explore My Portfolio</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn--glass magnetic-btn">
+              <span>Projects</span>
+            </a>
+            <a href="#contact" class="btn btn--ghost magnetic-btn">
+              <span>Contact</span>
+            </a>
+          </div>
+
+          <nav class="hero__quick-links hero-animate" style="--delay: 0.52s;" aria-label="Portfolio sections">
+            <a href="#about">About Me</a>
+            <span aria-hidden="true">|</span>
+            <a href="#skills">Technical Skills</a>
+            <span aria-hidden="true">|</span>
+            <a href="#projects">Projects</a>
+            <span aria-hidden="true">|</span>
+            <a href="#internships">Internships</a>
+            <span aria-hidden="true">|</span>
+            <a href="#certifications">Certifications</a>
+            <span aria-hidden="true">|</span>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+
+        <!-- Futuristic Hardware Node Visual Panel -->
+        <aside class="hero__visual hero-animate" style="--delay: 0.3s;" aria-label="Embedded Systems Telemetry Overview">
+          <div class="mcu-panel glass-card gradient-border tilt-card" data-tilt>
+            <div class="mcu-panel__glow" aria-hidden="true"></div>
+            <div class="mcu-panel__header">
+              <div class="mcu-panel__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mcu-panel__tag">ESP32 // EMBEDDED_NODE</span>
+            </div>
+
+            <div class="mcu-core" aria-hidden="true">
+              <div class="mcu-core__orbit mcu-core__orbit--outer"></div>
+              <div class="mcu-core__orbit mcu-core__orbit--inner"></div>
+              <div class="mcu-core__chip">
+                <div class="mcu-core__pins mcu-core__pins--top"><span></span><span></span><span></span><span></span></div>
+                <div class="mcu-core__pins mcu-core__pins--bottom"><span></span><span></span><span></span><span></span></div>
+                <div class="mcu-core__pins mcu-core__pins--left"><span></span><span></span><span></span><span></span></div>
+                <div class="mcu-core__pins mcu-core__pins--right"><span></span><span></span><span></span><span></span></div>
+                <div class="mcu-core__die">
+                  <span class="mcu-core__label">MCU</span>
+                  <span class="mcu-core__sub">IoT CORE</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mcu-metrics">
+              <div class="mcu-metric">
+                <span class="mcu-metric__label">CGPA</span>
+                <span class="mcu-metric__value">8.88</span>
+              </div>
+              <div class="mcu-metric">
+                <span class="mcu-metric__label">Academic Status</span>
+                <span class="mcu-metric__value">Final Year</span>
+              </div>
+              <div class="mcu-metric">
+                <span class="mcu-metric__label">Focus</span>
+                <span class="mcu-metric__value">Embedded &amp; IoT</span>
+              </div>
+              <div class="mcu-metric">
+                <span class="mcu-metric__label">Protocols</span>
+                <span class="mcu-metric__value">UART · SPI · I2C · MQTT</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // PROFILE &amp; EDUCATION</span>
+          <h2 class="section-title">ABOUT ME</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card gradient-border about-card reveal tilt-card" data-tilt>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM4 21a8 8 0 0 1 16 0" />
+              </svg>
+            </div>
+            <p>
+              I am a final-year B.E. Electronics and Communication Engineering student with a strong interest in Embedded Systems and IoT technologies.
+            </p>
+            <p>
+              I have developed practical knowledge through academic projects, technical internships and specialized training in Embedded Systems and IoT.
+            </p>
+            <p>
+              I am interested in learning and working on microcontroller-based applications, embedded development, sensor integration, hardware interfacing and real-time monitoring systems.
+            </p>
+          </article>
+
+          <div class="about-side">
+            <article class="glass-card gradient-border about-subcard reveal reveal--delay-1 tilt-card" data-tilt>
+              <div class="card-heading-row">
+                <div class="card-icon card-icon--purple" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3>Career Objective</h3>
+              </div>
+              <p>
+                To begin my career as an Embedded Systems or IoT Engineer, apply my technical knowledge, improve my practical skills and contribute to innovative engineering projects.
+              </p>
+            </article>
+
+            <article class="glass-card gradient-border about-subcard reveal reveal--delay-2 tilt-card" data-tilt>
+              <div class="card-heading-row">
+                <div class="card-icon card-icon--cyan" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                </div>
+                <h3>Education</h3>
+              </div>
+              <dl class="edu-list">
+                <div class="edu-item">
+                  <dt>Degree:</dt>
+                  <dd>B.E. Electronics and Communication Engineering</dd>
+                </div>
+                <div class="edu-item">
+                  <dt>Institution:</dt>
+                  <dd>M.A.M. College of Engineering and Technology, Trichy</dd>
+                </div>
+                <div class="edu-item">
+                  <dt>CGPA:</dt>
+                  <dd><span class="highlight-pill">8.88</span></dd>
+                </div>
+                <div class="edu-item">
+                  <dt>Academic Status:</dt>
+                  <dd>Final Year</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 // ENGINEERING STACK</span>
+          <h2 class="section-title">TECHNICAL SKILLS</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card gradient-border skill-card reveal tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">01</span>
+              <h3>Programming Languages</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">C Programming</li>
+              <li class="tech-chip">Embedded C</li>
+              <li class="tech-chip">Python – Basics</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card reveal reveal--delay-1 tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">02</span>
+              <h3>Embedded Systems</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">Microcontrollers</li>
+              <li class="tech-chip">Microprocessors</li>
+              <li class="tech-chip">Arduino</li>
+              <li class="tech-chip">ESP32</li>
+              <li class="tech-chip">NodeMCU</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card reveal reveal--delay-2 tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">03</span>
+              <h3>Communication Protocols</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">UART</li>
+              <li class="tech-chip">SPI</li>
+              <li class="tech-chip">I2C</li>
+              <li class="tech-chip">MQTT</li>
+              <li class="tech-chip">HTTP</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card reveal tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">04</span>
+              <h3>Hardware and Sensor Interfacing</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">Sensor Interfacing</li>
+              <li class="tech-chip">Relay Modules</li>
+              <li class="tech-chip">Hardware Interfacing</li>
+              <li class="tech-chip">Basic Circuit Development</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card reveal reveal--delay-1 tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">05</span>
+              <h3>Software and Development Tools</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">Arduino IDE</li>
+              <li class="tech-chip">Proteus</li>
+              <li class="tech-chip">Tinkercad</li>
+              <li class="tech-chip">Wokwi</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card reveal reveal--delay-2 tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">06</span>
+              <h3>IoT Platforms</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip">Blynk</li>
+              <li class="tech-chip">ThingSpeak</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border skill-card skill-card--wide reveal tilt-card" data-tilt>
+            <div class="skill-card__header">
+              <span class="skill-index">07</span>
+              <h3>Areas of Interest</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="tech-chip tech-chip--accent">Embedded Systems Development</li>
+              <li class="tech-chip tech-chip--accent">IoT Applications</li>
+              <li class="tech-chip tech-chip--accent">Microcontroller Programming</li>
+              <li class="tech-chip tech-chip--accent">Sensor Interfacing</li>
+              <li class="tech-chip tech-chip--accent">Real-Time Monitoring</li>
+              <li class="tech-chip tech-chip--accent">Hardware and Firmware Development</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // HARDWARE &amp; IOT BUILDS</span>
+          <h2 class="section-title">PROJECTS</h2>
+        </div>
+
+        <div class="projects-list">
+          <!-- PROJECT 01 -->
+          <article class="glass-card gradient-border project-card reveal tilt-card" data-tilt>
+            <div class="project-card__layout">
+              <div class="project-card__media">
+                <a
+                  href="assets/project-hybrid-renewable-energy.jpg"
+                  class="project-media-link"
+                  data-lightbox-src="assets/project-hybrid-renewable-energy.jpg"
+                  data-lightbox-title="01. IoT-Enabled Hybrid Renewable Energy Generation System"
+                  data-lightbox-caption="Hardware prototype, circuit diagram, system architecture and Blynk dashboard."
+                  aria-label="Touch or click to view hardware prototype for IoT-Enabled Hybrid Renewable Energy Generation System"
+                >
+                  <img
+                    src="assets/project-hybrid-renewable-energy.jpg"
+                    alt="IoT-Enabled Hybrid Renewable Energy Generation System project model and Blynk app result"
+                    loading="lazy"
+                  />
+                  <span class="project-media-overlay">
+                    <span class="project-media-pill">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg>
+                      Touch / Click to View Prototype
+                    </span>
+                  </span>
+                </a>
+                <a
+                  href="assets/project-hybrid-renewable-energy.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="evidence-direct-link"
+                >
+                  Open Prototype Image in New Tab
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-number">01</span>
+                  <div>
+                    <h3 class="project-title">01. IoT-Enabled Hybrid Renewable Energy Generation System</h3>
+                    <p class="project-meta"><strong>Domain:</strong> Embedded Systems and Internet of Things</p>
+                    <p class="project-meta"><strong>Technologies:</strong> ESP32, Embedded C, Sensors, Relay Modules, Wi-Fi and Blynk.</p>
+                  </div>
+                </div>
+
+                <div class="project-block">
+                  <h4>Project Description:</h4>
+                  <p>
+                    Developing an IoT-based hybrid renewable energy system integrating solar energy, wind energy and grid backup with battery storage.
+                  </p>
+                  <p>
+                    The system focuses on real-time monitoring and automatic source switching to improve energy utilization and reduce dependence on conventional grid power.
+                  </p>
+                </div>
+
+                <div class="project-block">
+                  <h4>Key Features</h4>
+                  <ul class="feature-list">
+                    <li>Hybrid solar and wind energy generation.</li>
+                    <li>ESP32-based system control.</li>
+                    <li>Real-time parameter monitoring.</li>
+                    <li>Automatic source switching.</li>
+                    <li>IoT-based monitoring through Blynk.</li>
+                    <li>Battery storage and grid backup.</li>
+                  </ul>
+                </div>
+
+                <div class="project-evidence">
+                  <p>
+                    <strong>Project Evidence:</strong> Hardware prototype, circuit diagram, system architecture and Blynk dashboard.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 -->
+          <article class="glass-card gradient-border project-card reveal tilt-card" data-tilt>
+            <div class="project-card__layout">
+              <div class="project-card__media">
+                <a
+                  href="assets/project-smart-onion-warehouse.jpg"
+                  class="project-media-link"
+                  data-lightbox-src="assets/project-smart-onion-warehouse.jpg"
+                  data-lightbox-title="02. Smart Onion Warehouse Monitoring System"
+                  data-lightbox-caption="Hardware prototype, sensor connections and monitoring dashboard screenshots."
+                  aria-label="Touch or click to view hardware prototype for Smart Onion Warehouse Monitoring System"
+                >
+                  <img
+                    src="assets/project-smart-onion-warehouse.jpg"
+                    alt="Smart Onion Warehouse Monitoring System Proteus simulation and hardware sensor connections"
+                    loading="lazy"
+                  />
+                  <span class="project-media-overlay">
+                    <span class="project-media-pill">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg>
+                      Touch / Click to View Prototype
+                    </span>
+                  </span>
+                </a>
+                <a
+                  href="assets/project-smart-onion-warehouse.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="evidence-direct-link"
+                >
+                  Open Prototype Image in New Tab
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__top">
+                  <span class="project-number">02</span>
+                  <div>
+                    <h3 class="project-title">02. Smart Onion Warehouse Monitoring System</h3>
+                    <p class="project-meta"><strong>Domain:</strong> Embedded Systems and IoT</p>
+                    <p class="project-meta"><strong>Technologies:</strong> ESP32, DHT11, MQ135, LDR, Arduino IDE and Blynk.</p>
+                  </div>
+                </div>
+
+                <div class="project-block">
+                  <h4>Project Description:</h4>
+                  <p>
+                    Developed an IoT-based monitoring system for a smart onion warehouse to monitor environmental conditions such as temperature, humidity, gas levels and light intensity.
+                  </p>
+                  <p>
+                    The system uses ESP32 and multiple sensors to collect environmental data and display the readings through the Blynk IoT platform.
+                  </p>
+                </div>
+
+                <div class="project-block">
+                  <h4>Key Features</h4>
+                  <ul class="feature-list">
+                    <li>Temperature monitoring.</li>
+                    <li>Humidity monitoring.</li>
+                    <li>Gas-level monitoring.</li>
+                    <li>Light-intensity monitoring.</li>
+                    <li>Real-time sensor data display.</li>
+                    <li>Remote monitoring using Blynk.</li>
+                  </ul>
+                </div>
+
+                <div class="project-evidence">
+                  <p>
+                    <strong>Project Evidence:</strong> Hardware prototype, sensor connections and monitoring dashboard screenshots.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIPS & TECHNICAL TRAINING SECTION -->
+    <section id="internships" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // INDUSTRY &amp; HANDS-ON TRAINING</span>
+          <h2 class="section-title">INTERNSHIPS &amp; TECHNICAL TRAINING</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="glass-card gradient-border timeline-card reveal tilt-card" data-tilt>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card__head">
+              <span class="timeline-index">01</span>
+              <div>
+                <h3>01. Robotics and IoT Basics – Internship</h3>
+                <p class="timeline-org">Organization: Paruvathe Payir Sei, Chennai</p>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Gained introductory knowledge of robotics and IoT technologies.</li>
+              <li>Learned about sensors, microcontrollers and basic automation.</li>
+              <li>Developed an understanding of practical IoT applications.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border timeline-card reveal reveal--delay-1 tilt-card" data-tilt>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card__head">
+              <span class="timeline-index">02</span>
+              <div>
+                <h3>02. Advanced IoT – Internship</h3>
+                <p class="timeline-org">Organization: Paruvathe Payir Sei, Chennai</p>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Learned advanced IoT concepts.</li>
+              <li>Explored sensor-based monitoring applications.</li>
+              <li>Gained exposure to IoT communication and real-time applications.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card gradient-border timeline-card reveal reveal--delay-2 tilt-card" data-tilt>
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card__head">
+              <span class="timeline-index">03</span>
+              <div>
+                <h3>03. Embedded Systems and IoT – Technical Course</h3>
+                <p class="timeline-org">Organization: SD Pro Solutions, Trichy</p>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Learned embedded programming fundamentals.</li>
+              <li>Practiced microcontroller and hardware interfacing concepts.</li>
+              <li>Gained knowledge of firmware development.</li>
+              <li>Explored practical Embedded Systems and IoT applications.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // CREDENTIALS</span>
+          <h2 class="section-title">CERTIFICATIONS</h2>
+        </div>
+
+        <div class="cert-grid">
+          <article class="glass-card gradient-border cert-card reveal tilt-card" data-tilt>
+            <div class="cert-frame">
+              <img
+                src="assets/cert-robotics-iot-basics.jpg"
+                alt="Robotics and IoT Basics – Internship certificate"
+                class="cert-img"
+                data-cert-img
+              />
+              <div class="cert-placeholder" data-cert-placeholder>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4M7 9h10M7 13h6" />
+                </svg>
+                <span>Certificate Image Slot</span>
+                <small>Place file at <code>assets/cert-robotics-iot-basics.jpg</code></small>
+                <label class="cert-upload-btn">
+                  <input type="file" accept="image/*" class="sr-only" data-cert-input />
+                  Preview Local Image
+                </label>
+              </div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Credential 01</span>
+              <h3>Robotics and IoT Basics – Internship</h3>
+            </div>
+          </article>
+
+          <article class="glass-card gradient-border cert-card reveal reveal--delay-1 tilt-card" data-tilt>
+            <div class="cert-frame">
+              <img
+                src="assets/cert-advanced-iot.jpg"
+                alt="Advanced IoT – Internship certificate"
+                class="cert-img"
+                data-cert-img
+              />
+              <div class="cert-placeholder" data-cert-placeholder>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4M7 9h10M7 13h6" />
+                </svg>
+                <span>Certificate Image Slot</span>
+                <small>Place file at <code>assets/cert-advanced-iot.jpg</code></small>
+                <label class="cert-upload-btn">
+                  <input type="file" accept="image/*" class="sr-only" data-cert-input />
+                  Preview Local Image
+                </label>
+              </div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Credential 02</span>
+              <h3>Advanced IoT – Internship</h3>
+            </div>
+          </article>
+
+          <article class="glass-card gradient-border cert-card reveal reveal--delay-2 tilt-card" data-tilt>
+            <div class="cert-frame">
+              <img
+                src="assets/cert-embedded-systems-sd-pro.jpg"
+                alt="Embedded Systems and IoT – SD Pro Solutions, Trichy certificate"
+                class="cert-img"
+                data-cert-img
+              />
+              <div class="cert-placeholder" data-cert-placeholder>
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4M7 9h10M7 13h6" />
+                </svg>
+                <span>Certificate Image Slot</span>
+                <small>Place file at <code>assets/cert-embedded-systems-sd-pro.jpg</code></small>
+                <label class="cert-upload-btn">
+                  <input type="file" accept="image/*" class="sr-only" data-cert-input />
+                  Preview Local Image
+                </label>
+              </div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Credential 03</span>
+              <h3>Embedded Systems and IoT – SD Pro Solutions, Trichy</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT ME SECTION -->
+    <section id="contact" class="section section--contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 // GET IN TOUCH</span>
+          <h2 class="section-title">CONTACT ME</h2>
+        </div>
+
+        <div class="glass-card gradient-border contact-panel reveal">
+          <div class="contact-panel__intro">
+            <p class="contact-lead">
+              I am interested in entry-level opportunities, internships and learning experiences in Embedded Systems, IoT and firmware development.
+            </p>
+            <p class="contact-cta-text">
+              Let's connect and build practical engineering solutions!
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-item glass-subcard">
+              <span class="contact-item__icon" aria-hidden="true">📍</span>
+              <div>
+                <span class="contact-item__label">Location:</span>
+                <p class="contact-item__value">Villupuram, Tamil Nadu, India</p>
+              </div>
+            </div>
+
+            <a href="mailto:abiraminathiya2006@gmail.com" class="contact-item glass-subcard contact-item--link">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <div>
+                <span class="contact-item__label">Email:</span>
+                <p class="contact-item__value">abiraminathiya2006@gmail.com</p>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/m-abirami-5798b7289/" target="_blank" rel="noopener noreferrer" class="contact-item glass-subcard contact-item--link">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3" />
+                </svg>
+              </span>
+              <div>
+                <span class="contact-item__label">LinkedIn:</span>
+                <p class="contact-item__value">https://www.linkedin.com/in/m-abirami-5798b7289/</p>
+              </div>
+            </a>
+
+            <a href="https://github.com/Abirami2605" target="_blank" rel="noopener noreferrer" class="contact-item glass-subcard contact-item--link">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                </svg>
+              </span>
+              <div>
+                <span class="contact-item__label">GitHub:</span>
+                <p class="contact-item__value">github.com/Abirami2605</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>ABIRAMI M. · Embedded Systems &amp; IoT Engineer</p>
+      <a href="#top" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Lightbox Modal for Touch/Click Project & Certificate Viewing -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog glass-card gradient-border">
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close image preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="lightbox__media-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox__meta">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
